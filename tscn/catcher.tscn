@@ -1,0 +1,21 @@
+[gd_scene load_steps=4 format=3 uid="uid://buqkeq52qigr5"]
+
+[ext_resource type="Texture2D" uid="uid://dj4qxys1tagaw" path="res://art/paddle.png" id="1_yce4k"]
+[ext_resource type="Script" uid="uid://b086i71ilyq5v" path="res://tscn/catcher.gd" id="1_yrmqs"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_yrmqs"]
+size = Vector2(16.780771, 79.9988)
+
+[node name="catcher" type="Node2D"]
+script = ExtResource("1_yrmqs")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("1_yce4k")
+
+[node name="Area2D" type="Area2D" parent="."]
+collision_layer = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+position = Vector2(-0.045933265, 0.39026013)
+rotation = 1.5762707
+shape = SubResource("RectangleShape2D_yrmqs")

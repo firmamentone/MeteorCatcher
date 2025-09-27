@@ -1,0 +1,51 @@
+[gd_scene load_steps=8 format=3 uid="uid://cm72j3481yeo1"]
+
+[ext_resource type="Texture2D" uid="uid://dkofnrph7lxlw" path="res://art/meteor_spritesheet_4x32.png" id="1_oxme4"]
+[ext_resource type="Script" uid="uid://buk0gjcpa6lxe" path="res://tscn/meteor.gd" id="1_xkuok"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_oxme4"]
+atlas = ExtResource("1_oxme4")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xkuok"]
+atlas = ExtResource("1_oxme4")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cuual"]
+atlas = ExtResource("1_oxme4")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_j1moa"]
+resource_local_to_scene = true
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_oxme4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xkuok")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cuual")
+}],
+"loop": true,
+"name": &"falls",
+"speed": 15.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_xkuok"]
+radius = 15.033297
+
+[node name="meteor" type="Node2D"]
+script = ExtResource("1_xkuok")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_j1moa")
+animation = &"falls"
+frame_progress = 0.49163517
+
+[node name="Area2D" type="Area2D" parent="."]
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+shape = SubResource("CircleShape2D_xkuok")

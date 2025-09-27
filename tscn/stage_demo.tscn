@@ -1,0 +1,10 @@
+[gd_scene load_steps=2 format=3 uid="uid://bo2it82xg20io"]
+
+[ext_resource type="Texture2D" uid="uid://dnukcims7u3kq" path="res://art/space.png" id="1_nt2ci"]
+
+[node name="StageDemo" type="Node2D"]
+
+[node name="TextureRect" type="TextureRect" parent="."]
+offset_right = 1024.0
+offset_bottom = 1024.0
+texture = ExtResource("1_nt2ci")
